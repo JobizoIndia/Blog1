@@ -1,0 +1,162 @@
+<!-- Jobizo blog: Stop paying for empty beds. Paste into a Framer Embed (HTML). Everything is scoped under .jbz -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.jbz{--navy:#044685;--navy2:#033566;--red:#f04837;--soft:#e8eff8;--bg:#f4f7fb;--ink:#14161a;--mut:#5f6873;--rule:#e2e7ee;
+  font:17px/1.65 Inter,system-ui,sans-serif;color:var(--ink);max-width:860px;margin:0 auto;padding:0 16px 48px;box-sizing:border-box}
+.jbz *{box-sizing:border-box}
+.jbz h1,.jbz h2,.jbz h3,.jbz .n{font-family:"Inter Tight",Inter,sans-serif;margin:0}
+.jbz h2{font-size:clamp(24px,3.2vw,30px);font-weight:800;line-height:1.2;margin:48px 0 14px}
+.jbz p{margin:0 0 14px}
+.jbz b{font-weight:700}
+
+/* hero */
+.jbz .hero{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(26px,5vw,48px);margin-top:8px}
+.jbz .tag{display:inline-block;background:rgb(255 255 255/.14);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.jbz h1{font-size:clamp(32px,5.4vw,50px);font-weight:800;line-height:1.06;margin:16px 0 14px}
+.jbz h1 span{color:#ff8a7d}
+.jbz .hero p{color:#d6e2f0;font-size:18px;max-width:58ch;margin:0}
+.jbz .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.jbz .stats div{background:rgb(255 255 255/.1);border-radius:14px;padding:16px}
+.jbz .stats .n{display:block;font-size:clamp(24px,3.6vw,32px);font-weight:800;color:#fff}
+.jbz .stats small{font-size:13.5px;color:#c9d8ea}
+
+/* cards */
+.jbz .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+.jbz .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.jbz .card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px;box-shadow:0 2px 6px rgb(4 70 133/.05)}
+.jbz .card h3{font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.3}
+.jbz .card p{font-size:15.5px;color:var(--mut);margin:0}
+.jbz .cost .n{font-size:26px;font-weight:800;color:var(--red);display:block;margin-bottom:4px}
+
+/* steps */
+.jbz .steps{display:grid;gap:12px;margin:18px 0}
+.jbz .step{display:flex;gap:16px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:18px 20px}
+.jbz .step .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800}
+.jbz .step h3{font-size:18px;margin:0 0 2px}
+.jbz .step p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* comparison */
+.jbz .cmp .card{padding:0;overflow:hidden}
+.jbz .cmp .hd{padding:14px 20px;font:800 18px "Inter Tight",sans-serif}
+.jbz .cmp .no .hd{background:#eef1f4;color:var(--mut)}
+.jbz .cmp .yes .hd{background:var(--navy);color:#fff}
+.jbz .row{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--rule);font-size:15.5px}
+.jbz .row span:first-child{color:var(--mut)}
+.jbz .row span:last-child{font-weight:700;text-align:right}
+.jbz .row.tot{background:var(--bg);font-size:17px}
+.jbz .row.tot span{color:var(--ink)!important;font-weight:800}
+.jbz .yes .row.tot span:last-child{color:var(--navy)!important}
+.jbz .save{background:var(--red);color:#fff;border-radius:18px;padding:24px;text-align:center;margin:16px 0}
+.jbz .save .n{display:block;font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.1}
+.jbz .save p{margin:6px 0 0;color:#ffe4e0;font-size:16px}
+.jbz .note{font-size:13.5px;color:var(--mut);font-style:italic}
+
+/* promises */
+.jbz .chk{display:flex;gap:12px;align-items:flex-start}
+.jbz .chk i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.jbz .trust{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;background:var(--soft);border-radius:16px;padding:18px;margin-top:6px;text-align:center}
+.jbz .trust div{font-size:15px;color:var(--mut)}
+.jbz .trust .n{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+
+/* faq */
+.jbz details{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:0 20px;margin-bottom:10px}
+.jbz summary{cursor:pointer;list-style:none;font-weight:700;padding:16px 28px 16px 0;position:relative}
+.jbz summary::-webkit-details-marker{display:none}
+.jbz summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--navy);font-weight:600}
+.jbz details[open] summary::after{content:"−"}
+.jbz details p{color:var(--mut);margin:0 0 16px;font-size:16px}
+
+/* cta */
+.jbz .cta{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(26px,5vw,40px);text-align:center;margin-top:48px}
+.jbz .cta h2{margin:0 0 8px;color:#fff}
+.jbz .cta p{color:#d6e2f0;max-width:52ch;margin:0 auto 22px}
+.jbz .btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font:700 17px Inter,sans-serif;padding:15px 28px;border-radius:12px;box-shadow:0 8px 20px rgb(240 72 55/.35)}
+.jbz .btn:hover{background:#d93b2b}
+.jbz a{color:var(--navy);font-weight:600}
+
+@media(max-width:700px){
+  .jbz .grid3,.jbz .grid2{grid-template-columns:minmax(0,1fr)}
+  .jbz .stats{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<article class="jbz">
+
+  <header class="hero">
+    <span class="tag">Hospital staffing · 3 min read</span>
+    <h1>Stop paying for <span>empty beds</span></h1>
+    <p>Your hospital hires for its busiest day but runs at its average one. Every month, you pay for the difference. For a 25-doctor department, that gap can cost more than <b style="color:#fff">₹1 crore a year</b>. Here’s where that money goes, and how to get it back without losing a single shift of cover.</p>
+    <div class="stats">
+      <div><span class="n">₹1.10 Cr</span><small>saved a year for 25 doctors</small></div>
+      <div><span class="n">18–24%</span><small>lower staffing bill</small></div>
+      <div><span class="n">1 in 3</span><small>staff not needed on a normal day</small></div>
+    </div>
+  </header>
+
+  <h2>The bench you didn’t know you were paying for</h2>
+  <p>Most hospitals run at 50–80% bed occupancy. Yet they keep enough permanent staff for 100%, because on the busiest days every bed is full.</p>
+  <p>It’s a sensible instinct with an expensive side effect. On a normal day, about one in three of those staff isn’t needed. They’re still paid in full, every single month. And salary is only the start. Every permanent hire also carries:</p>
+  <div class="grid3">
+    <div class="card cost"><span class="n">2.5–10%</span><h3>Admin, HR &amp; insurance</h3><p>About 2.5% of salary for doctors and 10% for nurses and other staff.</p></div>
+    <div class="card cost"><span class="n">₹5,000</span><h3>Hostel</h3><p>A month, for every nurse you house.</p></div>
+    <div class="card cost"><span class="n">Extra</span><h3>Absentee cover</h3><p>Overtime or last-minute replacements whenever someone is on leave.</p></div>
+  </div>
+
+  <h2>Hire for normal days. Let Jobizo cover the busy ones.</h2>
+  <p>You don’t need fewer people on the floor. You need a smarter mix.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Keep a permanent core</h3><p>Sized to about 80% of your average occupancy. This anchor team knows your wards, systems and patients.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Call on Jobizo locums when beds fill up</h3><p>Together, your permanent and Jobizo staff cover 80% of what you’d need at full occupancy.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Pay only for the hours you use</h3><p>Locum salary plus the Jobizo margin. No bench, no on-costs, no hiring hassle.</p></div></div>
+  </div>
+
+  <h2>The numbers speak for themselves</h2>
+  <p>25 doctors at ₹2,00,000 a month each, a hospital running at 65% average occupancy, and a 15% Jobizo margin:</p>
+  <div class="grid2 cmp">
+    <div class="card no">
+      <div class="hd">Without Jobizo</div>
+      <div class="row"><span>Permanent doctors</span><span>25</span></div>
+      <div class="row"><span>Shift hours filled by Jobizo</span><span>0</span></div>
+      <div class="row"><span>Doctors paid but not needed</span><span>9</span></div>
+      <div class="row tot"><span>Monthly cost</span><span>₹51.25 L</span></div>
+    </div>
+    <div class="card yes">
+      <div class="hd">With Jobizo</div>
+      <div class="row"><span>Permanent doctors</span><span>13</span></div>
+      <div class="row"><span>Shift hours filled by Jobizo</span><span>1,344 hrs</span></div>
+      <div class="row"><span>Doctors paid but not needed</span><span>0</span></div>
+      <div class="row tot"><span>Monthly cost</span><span>₹42.11 L</span></div>
+    </div>
+  </div>
+  <div class="save">
+    <span class="n">₹9.14 lakh saved every month</span>
+    <p>That’s ₹1.10 crore a year: 18% off the bill.</p>
+  </div>
+  <p>And it isn’t a lucky one-off. Doctors save 17–19% anywhere between 50% and 80% occupancy. Nurses save even more, up to 24%, because each permanent nurse carries higher on-costs and hostel costs.</p>
+  <p class="note">Illustrative figures from the Jobizo savings calculator. Your saving depends on your own salaries and occupancy.</p>
+
+  <h2>No compromise. Ever.</h2>
+  <div class="grid2">
+    <div class="card chk"><i>✓</i><div><h3>Same quality of care</h3><p>Your own team still leads every ward.</p></div></div>
+    <div class="card chk"><i>✓</i><div><h3>Staff available round the clock</h3><p>Busy days and nights are covered.</p></div></div>
+    <div class="card chk"><i>✓</i><div><h3>Absentees replaced by Jobizo</h3><p>No overtime, no scramble.</p></div></div>
+    <div class="card chk"><i>✓</i><div><h3>Verified, credential-checked staff</h3><p>Every locum is checked before day one.</p></div></div>
+  </div>
+  <div class="trust">
+    <div><span class="n">300+</span>hospitals trust Jobizo</div>
+    <div><span class="n">5,000+</span>verified healthcare professionals</div>
+  </div>
+
+  <h2>Quick answers</h2>
+  <details><summary>A locum costs more per hour. How do I save?</summary><p>You pay for far fewer hours. A peak-sized team is paid every day; with Jobizo, you pay only for the shift hours you actually use.</p></details>
+  <details><summary>How many permanent staff should I keep?</summary><p>About 80% of your average occupancy. Jobizo fills the rest, so together you cover 80% of your full-occupancy need.</p></details>
+  <details><summary>What does the Jobizo cost include?</summary><p>The locum’s salary plus the Jobizo margin of 15–20%. No admin, HR, insurance, hostel or hiring costs on top.</p></details>
+
+  <section class="cta">
+    <h2>What could your hospital save?</h2>
+    <p>Pick the role, enter the staff you need at 100% occupancy, set your average occupancy, and see both models side by side. It takes 30 seconds.</p>
+    <a class="btn" href="https://jobizo.com" target="_blank" rel="noopener">Calculate your hospital’s savings →</a>
+  </section>
+
+</article>
